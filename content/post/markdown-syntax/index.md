@@ -148,3 +148,35 @@ X<sup>n</sup> + Y<sup>n</sup> = Z<sup>n</sup>
 Press <kbd>CTRL</kbd> + <kbd>ALT</kbd> + <kbd>Delete</kbd> to end the session.
 
 Most <mark>salamanders</mark> are nocturnal, and hunt for insects, worms, and other small creatures.
+
+
+## Mermaid
+
+```mermaid
+flowchart TD
+  subgraph client["👤 Client Device"]
+      A["MacBook with WARP Client<br/>100.96.0.5"]
+  end
+
+  subgraph cloudflare["☁️ Cloudflare Network"]
+      B["Cloudflare Edge<br/>(Zero Trust Gateway)"]
+  end
+
+  subgraph nas["🖥️ NAS - Docker Host (172.31.4.0/24)"]
+      C["warp-connector<br/>100.96.0.4"]
+      D["CoreDNS<br/>172.31.4.53"]
+      E["Traefik<br/>172.31.4.100"]
+      F["Internal Services<br/>(sonarr, radarr, etc.)"]
+  end
+
+  A -- "WARP Tunnel<br/>(encrypted)" --> B
+  B -- "WARP Tunnel<br/>(encrypted)" --> C
+  C -- "DNS Query" --> D
+  D -- "Resolved IP" --> C
+  C -- "HTTP Request" --> E
+  E --> F
+
+  style client fill:#1a365d,stroke:#2c5282,color:#fff
+  style cloudflare fill:#f6ad55,stroke:#dd6b20,color:#000
+  style nas fill:#276749,stroke:#22543d,color:#fff
+```
